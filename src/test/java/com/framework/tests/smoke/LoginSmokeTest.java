@@ -26,6 +26,7 @@ public class LoginSmokeTest extends BaseTest {
     private static final String VALID_USER = "tomsmith";
     private static final String VALID_PASS = "SuperSecretPassword!";
 
+    //Login page should load correctly
     @Test(groups = {"smoke"}, description = "Login page should load correctly")
     public void loginPageLoads() {
         getDriver().get(ConfigReader.getInstance().getLoginUrl());
