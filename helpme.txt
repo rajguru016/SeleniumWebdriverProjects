@@ -1,0 +1,45 @@
+How to Run
+Open Terminal in VS Code with Ctrl+` and run any of these:
+bash# Run smoke tests with visible browser
+mvn test -Dsuite.xml=testng-smoke.xml
+
+# Run smoke tests headless (no browser window)
+mvn test -Dsuite.xml=testng-smoke.xml -Dheadless=true
+
+# Run full regression suite with visible browser
+mvn test -Dsuite.xml=testng-regression.xml
+
+# Run full regression suite headless
+mvn test -Dsuite.xml=testng-regression.xml -Dheadless=true
+
+# Run on Firefox instead of Chrome
+mvn test -Dsuite.xml=testng-smoke.xml -Dbrowser=firefox
+
+# Run regression on Firefox headless
+mvn test -Dsuite.xml=testng-regression.xml -Dbrowser=firefox -Dheadless=true
+
+
+
+Java Principles Used — Quick Reference
+PrincipleWhereSimple ExplanationInterface (Abstraction)IPageForces every page to have isPageLoaded() and getPageTitle()Abstract Class (Abstraction)BasePage, BaseTestCannot be created directly — pages and tests must extend themEncapsulationAll page classes@FindBy fields are private — tests never touch them directlyInheritanceAll pages extend BasePage, all tests extend BaseTestShared code written once, used everywherePolymorphism (Override)Every page overrides isPageLoaded()Same method name, different behaviour per pagePolymorphism (Overload)WaitUtils — 3 versions of waitForVisible()Same method name, different parametersSingletonConfigReaderOnly one instance ever exists — config loaded onceFactoryDriverFactoryTests ask the factory for a browser, never create it themselvesBuilderLoginDataReadable, flexible way to build test data objectsThreadLocalDriverManagerEach test thread gets its own browser — safe for parallel runsTemplate MethodBaseTestsetUp / tearDown are the fixed steps; each test fills in the bodyDRYrunLoginAssertion(), runDropdownAssertion()Assertion logic written once, shared by both DataProviders
+
+Troubleshooting
+mvn not found — Run brew install maven and restart Terminal.
+Chrome version mismatch — WebDriverManager handles this automatically. If errors persist: brew upgrade --cask google-chrome
+Test not found / zero tests run — Check that the class name in the XML matches exactly (including package).
+Want to see the browser open? — Run without -Dheadless=true, or set headless=false in config.properties.
+Test fails with element not found — Increase explicit.wait in config.properties if the site is slow to load.
+CSV file not found error — Make sure the file is in src/test/resources/testdata/ and the filename matches exactly what you pass to CSVDataReader.readAll().
+
+
+# Generate Allure Report
+mvn allure:report
+
+# Or open a live server directly (requires allure CLI installed)
+allure serve target/allure-results
+
+NOTE: since mvn allure:report already generated the files, just serve that directory over HTTP:
+
+cd /Users/gururajdesaimac2026/selenium-demo/target/site/allure-maven-plugin && python3 -m http.server 8080
+
+Then open http://localhost:8080 in your browser. Press Ctrl+C in the terminal to stop the server when done.

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  What it does: Defines the Smoke test suite. 
+  Only tests tagged with groups = {"regression"} will run.
+
+  REGRESSION SUITE — full coverage including all data-driven tests
+  Command: mvn test -Dsuite.xml=testng-regression.xml
+  Headless: mvn test -Dsuite.xml=testng-regression.xml -Dheadless=true
+-->
+<suite name="Regression Suite" verbose="1" parallel="none">
+
+  <!--Register the allure listener-->
+  <listeners>
+    <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+  </listeners>
+  <test name="Login Data-Driven Regression">
+    <groups>
+      <run>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.framework.tests.regression.LoginDataDrivenTest"/>
+    </classes>
+  </test>
+
+  <test name="Checkbox Regression">
+    <groups>
+      <run>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.framework.tests.regression.CheckboxRegressionTest"/>
+    </classes>
+  </test>
+
+  <test name="Dropdown Data-Driven Regression">
+    <groups>
+      <run>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.framework.tests.regression.DropdownDataDrivenTest"/>
+    </classes>
+  </test>
+
+</suite>

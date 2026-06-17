@@ -1,0 +1,6 @@
+username,password,expectedSuccess,testDescription
+tomsmith,SuperSecretPassword!,true,Valid credentials - should succeed
+tomsmith,WrongPassword123,false,Invalid password - should fail
+wronguser,SuperSecretPassword!,false,Invalid username - should fail
+,SuperSecretPassword!,false,Empty username - should fail
+tomsmith,,false,Empty password - should fail
